@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- CHAPTER = 49-52   EVENTS: -->
+
+<!-- QUESTION START; -->
+
+    <!-- Q-1) Createa signup form and display form data in your web page on submission? -->
+
+    <!-- <div class="one"> -->
+    <!-- <h2>Signup Form</h2>
+
+  <form id="signupForm">
+    <label for="name">Name:</label>
+    <input type="text" id="name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" required>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" required>
+
+    <button type="submit">Signup</button>
+  </form> -->
+    <!-- </div> -->
+
+
+
+
+    <!-- Q-2) Suppose in your webpage there is content area in which you have entered your details, but user can only see some details on first look.
+       When user clicks on "Read more" button, full detail of that particular item will be displayed? -->
+
+    <!-- 
+    <div class="two">
+        <h2>Profile Details</h2>
+        <div class="content">
+            My name is John. I am a web developer with 3 years of experience.
+            <span id="dots">...</span>
+            <span id="more">
+                I have expertise in JavaScript, React, and Node.js.
+                I love building interactive and user-friendly websites.
+                In my free time, I enjoy learning new technologies and reading books.
+            </span>
+        </div>
+
+        <button class="button1" id="readBtn">Read more</button>
+    </div>
+
+    <script>
+        const btn = document.getElementById("readBtn");
+        const moreText = document.getElementById("more");
+        const dots = document.getElementById("dots");
+
+        btn.addEventListener("click", function () {
+            if (moreText.style.display === "none") {
+                moreTextstyle.display = "inline";
+                dots.style.display = "none";
+                btn.textContent = "Read less";
+            } else {
+                moreText.style.display = "none";
+                dots.style.display = "inline";
+                btn.textContent = "Read more";
+            }
+        });
+    </script> -->
+
+
+
+
+    <!-- Q-3) In previous assignment you have created a tabular data using javascript. let's modify that.Created a form which takes student's details and show each student detail in table.
+      Each row of table must contain a delete button and an edit button. On click on delete button entire row should be deleted. On click on edit button,
+      a hidden form will appear with the values of that row? -->
+
+    <!-- <div class="there">
+        <h2>Student Form</h2>
+        <form id="studentForm">
+            <input type="text" id="name" placeholder="Enter Name" required>
+            <input type="text" id="roll" placeholder="Enter Roll No" required>
+            <input type="text" id="class" placeholder="Enter Class" required>
+            <button type="submit">Add Student</button>
+        </form>
+
+        <table id="studentTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll No</th>
+                    <th>Class</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+        <div id="editForm">
+            <h3>Edit Student</h3>
+            <input type="text" id="editName" required>
+            <input type="text" id="editRoll" required>
+            <input type="text" id="editClass" required>
+            <button id="updateBtn">Update</button>
+        </div>
+    </div>
+
+    <script>
+        const studentForm = document.getElementById("studentForm");
+        const tableBody = document.querySelector("#studentTable tbody");
+        const editForm = document.getElementById("editForm");
+        let currentRow = null; 
+
+        studentForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+            let studentClass = document.getElementById("class").value;
+
+            let row = tableBody.insertRow();
+
+            row.insertCell(0).textContent = name;
+            row.insertCell(1).textContent = roll;
+            row.insertCell(2).textContent = studentClass;
+
+            let actionCell = row.insertCell(3);
+            actionCell.innerHTML = `
+        <button class="editBtn">Edit</button>
+        <button class="deleteBtn">Delete</button>
+      `;
+
+            studentForm.reset();
+        });
+
+        tableBody.addEventListener("click", function (e) {
+            if (e.target.classList.contains("deleteBtn")) {
+                e.target.parentElement.parentElement.remove();
+            }
+            if (e.target.classList.contains("editBtn")) {
+                currentRow = e.target.parentElement.parentElement;
+                document.getElementById("editName").value = currentRow.cells[0].textContent;
+                document.getElementById("editRoll").value = currentRow.cells[1].textContent;
+                document.getElementById("editClass").value = currentRow.cells[2].textContent;
+                editForm.style.display = "block";
+            }
+        });
+
+        document.getElementById("updateBtn").addEventListener("click", function () {
+            if (currentRow) {
+                currentRow.cells[0].textContent = document.getElementById("editName").value;
+                currentRow.cells[1].textContent = document.getElementById("editRoll").value;
+                currentRow.cells[2].textContent = document.getElementById("editClass").value;
+                editForm.style.display = "none"; 
+            }
+        });
+    </script> -->
+
+    
+<!-- QUESTION END: -->
+
+
+
+
+    <script src="app.js"></script>
+</body>
+
+</html>
